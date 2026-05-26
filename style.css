@@ -1,0 +1,378 @@
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.58);
+  --ink: #172033;
+  --muted: #647084;
+  --sd: #ef4444;
+  --smp: #f4c430;
+  --sma: #2563eb;
+  --shadow: 0 18px 45px rgba(20, 31, 54, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+.map-shell,
+#map {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #dbeafe;
+}
+
+.map-shell {
+  position: relative;
+}
+
+#map {
+  z-index: 1;
+}
+
+.floating-header,
+.tool-panel {
+  position: absolute;
+  z-index: 500;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.floating-header {
+  top: 22px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+
+.floating-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.header-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, #0f766e, #2563eb);
+}
+
+.tool-panel {
+  left: 24px;
+  bottom: 28px;
+  width: min(330px, calc(100vw - 32px));
+  padding: 18px;
+  border-radius: 24px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel-title > span {
+  display: grid;
+  flex: 0 0 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  background: #111827;
+}
+
+.panel-title h2 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.panel-title p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.legend-list {
+  display: grid;
+  gap: 10px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.62);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.legend-item:hover {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  transform: translateY(-2px);
+}
+
+.legend-item input {
+  width: 17px;
+  height: 17px;
+  accent-color: #0f766e;
+}
+
+.legend-marker {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 13px;
+}
+
+.marker-sd {
+  background: var(--sd);
+}
+
+.marker-smp {
+  color: #2f2500;
+  background: var(--smp);
+}
+
+.marker-sma {
+  background: var(--sma);
+}
+
+.sort-select {
+  width: 100%;
+  height: 44px;
+  margin: 14px 0;
+  padding: 0 13px;
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  border-radius: 14px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.78);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.panel-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  height: 42px;
+  border: 0;
+  border-radius: 14px;
+  color: #fff;
+  background: #0f172a;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.action-btn:hover {
+  background: #0f766e;
+  box-shadow: 0 16px 30px rgba(15, 118, 110, 0.28);
+  transform: translateY(-2px);
+}
+
+.school-pin {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 10px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+  transform: rotate(-45deg);
+}
+
+.school-pin i {
+  color: #fff;
+  font-size: 16px;
+  transform: rotate(45deg);
+}
+
+.school-pin.pin-smp i {
+  color: #2f2500;
+}
+
+.pin-sd {
+  background: var(--sd);
+}
+
+.pin-smp {
+  background: var(--smp);
+}
+
+.pin-sma {
+  background: var(--sma);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.22);
+}
+
+.popup-card {
+  min-width: 210px;
+}
+
+.popup-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.popup-card p {
+  margin: 6px 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.popup-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.popup-badge.SMP {
+  color: #2f2500;
+}
+
+.popup-badge.SD {
+  background: var(--sd);
+}
+
+.popup-badge.SMP {
+  background: var(--smp);
+}
+
+.popup-badge.SMA {
+  background: var(--sma);
+}
+
+.leaflet-control-zoom {
+  border: 0 !important;
+  box-shadow: var(--shadow);
+}
+
+.leaflet-control-zoom a {
+  border: 0 !important;
+}
+
+@media (max-width: 720px) {
+  .floating-header {
+    top: 14px;
+    width: calc(100vw - 28px);
+    min-height: 54px;
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: 18px;
+  }
+
+  .floating-header h1 {
+    font-size: 16px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .header-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .tool-panel {
+    right: 14px;
+    bottom: 16px;
+    left: 14px;
+    width: auto;
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  .panel-title p {
+    display: none;
+  }
+
+  .legend-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .legend-item {
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 8px;
+  }
+
+  .legend-marker {
+    width: 26px;
+    height: 26px;
+  }
+
+  .panel-actions {
+    gap: 8px;
+  }
+
+  .action-btn {
+    height: 40px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 430px) {
+  .legend-item span:last-child,
+  .action-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+}

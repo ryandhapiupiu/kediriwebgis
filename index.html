@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebGIS Sekolah Kota Kediri</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="map-shell">
+    <div id="map" aria-label="Peta persebaran sekolah Kota Kediri"></div>
+
+    <header class="floating-header">
+      <span class="header-icon"><i class="fa-solid fa-location-dot"></i></span>
+      <h1>WebGIS Sekolah Kota Kediri</h1>
+    </header>
+
+    <section class="tool-panel" aria-label="Panel kontrol peta">
+      <div class="panel-title">
+        <span><i class="fa-solid fa-layer-group"></i></span>
+        <div>
+          <h2>Legenda Sekolah</h2>
+          <p>Filter persebaran berdasarkan jenjang</p>
+        </div>
+      </div>
+
+      <div class="legend-list">
+        <label class="legend-item">
+          <input type="checkbox" value="SD" checked>
+          <span class="legend-marker marker-sd"><i class="fa-solid fa-school"></i></span>
+          <span>SD</span>
+        </label>
+
+        <label class="legend-item">
+          <input type="checkbox" value="SMP" checked>
+          <span class="legend-marker marker-smp"><i class="fa-solid fa-school-flag"></i></span>
+          <span>SMP</span>
+        </label>
+
+        <label class="legend-item">
+          <input type="checkbox" value="SMA" checked>
+          <span class="legend-marker marker-sma"><i class="fa-solid fa-building-columns"></i></span>
+          <span>SMA</span>
+        </label>
+      </div>
+
+      <select id="sortSelect" class="sort-select" aria-label="Urutan data marker">
+        <option value="default">Urutan Default</option>
+        <option value="name">Nama Sekolah A-Z</option>
+        <option value="type">Jenis Sekolah</option>
+      </select>
+
+      <div class="panel-actions">
+        <button id="searchBtn" class="action-btn" type="button">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Cari</span>
+        </button>
+        <button id="favoriteBtn" class="action-btn" type="button">
+          <i class="fa-solid fa-star"></i>
+          <span>Favorit</span>
+        </button>
+        <button id="routeBtn" class="action-btn" type="button">
+          <i class="fa-solid fa-route"></i>
+          <span>Rute</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
